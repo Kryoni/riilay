@@ -1,0 +1,10 @@
+build/
+output/
+*.xcuserstate
+xcuserdata/
+*.p12
+*.p8
+*.mobileprovision
+.DS_Store
+
+build-signed/
