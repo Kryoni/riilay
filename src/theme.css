@@ -1,0 +1,255 @@
+/* Shared white conversation theme for the Windows client and responsive website. */
+:root {
+  color-scheme: light;
+  color: #303238;
+  background: #fafafa;
+  --accent: #5865f2;
+  --muted: #71737b;
+  --green: #2e9e6f;
+  --line: #dedee3;
+  --surface: #fafafa;
+  --sidebar: #f2f3f5;
+  --phone-safe-top: env(safe-area-inset-top, 0px);
+  --phone-safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+html, body, #root { background: var(--surface); }
+button:hover:enabled { color: inherit; filter: none; }
+a { color: #006ce7; }
+::selection { background: #5865f233; }
+::-webkit-scrollbar-thumb { background: #c8c9ce; }
+.titlebar, .desktop-titlebar { background: var(--sidebar); color: var(--muted); }
+.title-brand, .title-center, .desktop-titlebar small, .desktop-titlebar > span { color: #5c5e66; }
+.title-brand svg, .desktop-titlebar svg { color: var(--accent); }
+.window-controls button:hover { background: #e4e5e8; }
+.window-controls .close-window:hover { background: #da373c; color: white; }
+.space-rail, .desktop-rail { background: #e9eaed; padding-top: 12px; }
+.space-icon, .desktop-space { background: #f7f7f8; color: #62656e; border-radius: 50%; }
+.brand-space, .desktop-space.selected { background: #5865f2; color: white; border-radius: 15px; box-shadow: none; }
+.brand-space:hover, .desktop-space.selected:hover { background: #4752c4; color: white; }
+.space-icon.active:before, .desktop-space.selected:before { background: #545760; }
+.space-icon:hover, .desktop-space:hover, .desktop-rail-settings:hover { background: #dedfe3; color: #303238; }
+.rail-rule, .desktop-rail-rule { background: #ccced4; }
+.settings-space, .desktop-rail-settings { background: transparent; color: #676971; }
+.channel-sidebar, .desktop-sidebar { width: 238px; background: var(--sidebar); border-color: var(--line); }
+.workspace-heading, .desktop-space-heading { height: 48px; font-size: 15px; border-color: var(--line); box-shadow: none; }
+.workspace-heading:hover, .desktop-space-heading:hover { background: #e9eaed; }
+.channel-scroll, .desktop-sidebar-scroll { padding: 18px 9px; }
+.sidebar-section-title, .desktop-section-label { color: #777983; font-size: 11px; font-weight: 600; letter-spacing: 0; text-transform: none; margin-bottom: 10px; }
+.channel, .desktop-channels button { height: 42px; font-size: 15px; border-radius: 5px; }
+.channel.selected, .desktop-channels button.selected { background: #dedfe3; color: #303238; }
+.channel.selected > svg, .desktop-channels button.selected > svg { color: #5865f2; width: 27px; height: 27px; padding: 4px; background: #e9eafe; border-radius: 50%; }
+.channel:hover, .desktop-channels button:hover { background: #e4e5e8; color: #303238; }
+.sidebar-device strong, .desktop-device strong { color: #4d5058; font-size: 13px; }
+.sidebar-device small, .desktop-device small { color: var(--muted); font-size: 11px; }
+.muted-device { opacity: 1; }
+.device-icon, .desktop-device { color: #72757d; }
+.soon-dot { display: none; }
+.sidebar-account, .desktop-account { height: 60px; padding: 10px; background: #ebedef; border-top: 1px solid var(--line); }
+.sidebar-account:hover, .desktop-account:hover { background: #e3e5e8; }
+.avatar, .desktop-avatar { background: #e2e5fe; color: #5865f2; }
+.account-avatar.connected { background: #5865f2; color: white; }
+.avatar i, .desktop-avatar i, .account-avatar i { border-color: #ebedef; }
+.desktop-avatar i.connected { background: var(--green); }
+.account-text strong, .desktop-account strong { color: #303238; font-size: 13px; }
+.account-text small, .desktop-account small { color: #6a6c75; font-size: 10px; }
+.chat, .web-shell, .web-chat { background: var(--surface); }
+.chat-header, .app-header, .web-shell .app-header { height: 48px; min-height: 48px; background: var(--surface); border-color: var(--line); box-shadow: none; }
+.chat-header > strong, .desktop-channel-heading strong { font-size: 14px; color: #303238; }
+.header-hash, .desktop-channel-heading > svg { color: #5865f2; }
+.header-separator, .desktop-channel-heading > span { background: var(--line); }
+.channel-description, .desktop-channel-heading p { font-size: 11px; color: var(--muted); }
+.header-tools { gap: 12px; }
+.search-box input { background: #eeeff1; color: #303238; height: 28px; font-size: 11px; }
+.icon-button, .icon-button.is-active { color: #646770; }
+.icon-button:hover:enabled { color: #303238; background: #e9eaed; }
+.storage-usage, .web-shell .storage-usage { background: var(--surface); color: #73757d; border-color: #e8e8ec; padding: 6px 20px; min-height: 28px; font-size: 11px; }
+.storage-usage svg { color: #777b85; }
+.message-feed, .conversation { background: var(--surface); overflow-anchor: none; }
+.message, .web-shell .transfer-message { padding: 8px 16px; gap: 14px; }
+.message:hover, .transfer-message:hover { background: #f3f4f6; }
+.message-avatar, .web-shell .message-avatar { width: 40px; height: 40px; border-radius: 50%; margin-top: 1px; background: #e5e7fe; color: #5865f2; }
+.phone-avatar, .message-avatar.phone { background: #dbf3e6; color: #298259; }
+.message-meta { min-height: 21px; margin: 0 0 2px; gap: 7px; }
+.message-meta strong, .web-shell .message-meta strong { font-size: 14px; color: #303238; font-weight: 650; }
+.message-meta time { color: #777983; font-size: 11px; }
+.device-badge, .message-meta > span { display: none; }
+.message-text, .web-shell .message-text { font-size: 14px; color: #383a40; line-height: 1.45; padding-top: 0; }
+.date-divider, .day-divider { margin: 24px 16px 14px; font-size: 11px; color: #72747e; font-weight: 600; gap: 12px; }
+.date-divider:before, .date-divider:after, .day-divider:before, .day-divider:after { background: #dedee3; }
+.grouped-message .message-meta, .grouped-message .message-avatar { visibility: hidden; }
+.grouped-message .message-meta { display: none; }
+.message.grouped-message, .web-shell .grouped-message { padding-top: 2px; padding-bottom: 3px; }
+.message-attachments, .attachment-list { margin-top: 5px; gap: 8px; max-width: 560px; }
+.file-attachment, .attachment { background: white; border: 1px solid #dedee3; border-radius: 7px; box-shadow: 0 1px 2px #00000005; }
+.file-attachment { width: 420px; padding: 12px; gap: 12px; }
+.file-row { padding: 12px; min-height: 70px; gap: 12px; }
+.file-symbol, .file-icon { width: 42px; height: 48px; color: #8890bc; background: #eeeef7; border-radius: 6px; }
+.file-info strong, .file-copy strong { color: #006ce7; font-size: 13px; font-weight: 500; }
+.file-info small, .file-copy small { color: #60636c; font-size: 11px; margin-top: 3px; }
+.photo-attachment { position: relative; background: transparent; border: 0; box-shadow: none; width: fit-content; max-width: 100%; border-radius: 8px; overflow: hidden; }
+.image-preview, .photo-preview { display: block; width: auto; max-width: 100%; max-height: none; background: transparent; }
+.image-preview img, .photo-preview img { display: block; width: auto; height: auto; max-width: 100%; max-height: 390px; object-fit: contain; border-radius: 8px; }
+.photo-footer, .photo-attachment .file-row { position: absolute; right: 7px; top: 7px; padding: 3px; min-height: 0; display: flex; gap: 2px; background: #ffffffee; border: 1px solid #dedee3; border-radius: 5px; opacity: 0; transition: opacity .1s; }
+.photo-footer > span, .photo-footer small, .photo-attachment .file-copy, .photo-attachment .file-icon { display: none; }
+.photo-footer button, .photo-attachment .file-row .icon-button { display: grid; place-items: center; width: 30px; height: 30px; min-width: 30px; min-height: 30px; color: #555965; }
+.photo-attachment:hover .photo-footer, .photo-attachment:focus-within .photo-footer, .photo-attachment:hover .file-row, .photo-attachment:focus-within .file-row { opacity: 1; }
+.image-placeholder, .photo-unavailable { min-height: 95px; background: #eeeff3; color: #6a6e7d; border: 1px solid #dedee3; border-radius: 8px; padding: 20px 40px; }
+.photo-unavailable span, .image-placeholder span { font-size: 13px; }
+.delivery, .delivery-status { color: #747780; font-size: 11px; }
+.delivery-sent, .delivery-local { display: none; }
+.delivery-error, .delivery-status.failed { color: #be3039; }
+.delivery-error button, .delivery-status button { color: #4752c4; }
+.message-actions { background: white; border-color: #dedee3; box-shadow: 0 2px 6px #00000015; }
+.message-actions button { color: #626671; }
+.message-actions button:hover { background: #edeef1; }
+.message-menu { height: 24px; }
+.composer-area, .web-shell .composer-area { padding: 12px 16px 16px; border: 0; background: var(--surface); }
+.composer, .web-shell .composer { background: #f0f1f3; border: 1px solid #dedee3; border-radius: 8px; box-shadow: none; }
+.composer:focus-within { border-color: #b4b7c4; }
+.composer-disabled { background: #f0f1f3; }
+.composer-input-row, .composer-row, .web-shell .composer-row { min-height: 54px; padding: 10px 12px; gap: 11px; }
+.composer textarea { color: #383a40; font-size: 14px; min-height: 24px; line-height: 24px; padding: 0; min-width: 0; }
+.composer textarea::placeholder { color: #787b85; font-size: inherit; }
+.attach-button { width: 28px; height: 28px; color: #60636d; background: transparent; border-radius: 50%; }
+.attach-button:hover:enabled { color: #303238; background: #dedfe5; }
+.send-button { width: 32px; height: 32px; border-radius: 50%; background: transparent; color: #5865f2; }
+.send-button:hover:enabled { background: #e2e5fe; color: #4752c4; }
+.send-button:disabled { background: transparent; color: #9296a3; opacity: .5; }
+.draft-attachments > div, .staged-file { background: white; border-color: #dedee3; color: #5c6170; }
+.draft-attachments small, .staged-file small { color: #7b7e87; }
+.pending-note { color: #72757f; }
+.details-sidebar, .desktop-details { width: 296px; background: #f7f7f8; border-color: var(--line); }
+.details-header, .desktop-details-heading { height: 48px; min-height: 48px; border-color: var(--line); text-transform: none; letter-spacing: 0; color: #4c4f58; font-size: 13px; }
+.details-content, .desktop-details-scroll { padding: 12px; }
+.space-cover, .desktop-space-card { height: auto; min-height: 174px; background: linear-gradient(#a4acff 0 72px, white 72px); border: 1px solid #dedee3; border-radius: 8px; padding: 42px 16px 16px; margin-bottom: 22px; }
+.cover-logo, .desktop-space-card > span { width: 66px; height: 66px; border: 5px solid white; border-radius: 50%; background: #5865f2; color: white; box-shadow: none; margin: 0 0 12px; }
+.space-cover > span { display: block; }
+.space-cover strong, .desktop-space-card strong { display: block; font-size: 18px; color: #303238; font-weight: 700; }
+.space-cover small, .desktop-space-card small { display: block; overflow-wrap: anywhere; font-size: 11px; color: #73757e; margin-top: 5px; }
+.detail-heading, .desktop-details .desktop-section-label { color: #565963; font-size: 11px; font-weight: 650; letter-spacing: .4px; }
+.detail-device strong, .desktop-detail-device strong { color: #484b55; font-size: 12px; }
+.detail-device small, .desktop-detail-device small { color: #757883; font-size: 10px; }
+.detail-device-icon, .desktop-detail-device > span { background: #e7e9ef; color: #6a7296; border-radius: 50%; }
+.upcoming { opacity: 1; }
+.upcoming .detail-device-icon { background: #e7e9ef; color: #6a7296; }
+.this-device-label, .desktop-detail-device b { background: #dbf3e5; color: #278451; }
+.device-explanation, .desktop-wait-note { font-size: 11px; line-height: 1.6; color: #7b7e86; margin: 18px 0; }
+.recent-empty, .desktop-recent-empty { border-color: #dedee3; background: white; color: #747b90; padding: 16px; }
+.recent-empty > span, .desktop-recent-empty p { color: #747780; font-size: 11px; }
+.recent-file, .desktop-recent button { border-color: #dedee3; color: #6c7486; }
+.recent-file:hover, .desktop-recent button:hover { background: #ebedf1; }
+.recent-file strong, .desktop-recent strong { color: #505461; font-size: 11px; }
+.recent-file small { color: #81848e; }
+.desktop-recent > button > span { background: #e6e8ef; }
+.privacy-note, .desktop-privacy { color: #7b8191; }
+.privacy-note strong, .desktop-privacy strong { color: #616671; font-size: 11px; }
+.privacy-note p, .desktop-privacy p { color: #7d818b; font-size: 10px; line-height: 1.7; }
+.version-label, .desktop-details-footer { color: #868992; border-color: var(--line); background: #f7f7f8; }
+.version-label > span { color: #868992; }
+.sandbox-banner, .demo-banner, .offline-banner { background: #fff6de; color: #826723; border-color: #f0dfae; }
+.connection-banner { background: #eceefe; color: #575e89; }
+.connection-banner button { color: #4752c4; }
+.error-banner { background: #fff0f1; color: #af343e; }
+.chat-intro h1, .chat-intro h1 span, .welcome h2, .empty-chat h2, .no-results h2, .no-results h3 { color: #303238; }
+.intro-icon, .empty-icon, .empty-chat .empty-icon { background: #e9eafe; color: #5865f2; }
+.intro-icon > span { border-color: var(--surface); background: #5865f2; color: white; }
+.chat-intro p, .empty-chat p, .empty-chat > p, .welcome > p { color: #737781; }
+.eyebrow, .settings-modal > .eyebrow { color: #737b98; }
+.connect-card, .start-prompts > button, .empty-actions button, .empty-chat .empty-actions button { background: white; border-color: #dedee3; color: #535a75; }
+.connect-card p, .connect-card small, .start-prompts small { color: #717681; }
+.connect-card-symbol, .device-pair > div, .device-pair > div:last-child { background: #e9eafe; border-color: #cdd1ef; color: #5865f2; }
+.device-pair > div > span { color: #727b9e; }
+.device-pair > svg { color: #9398b0; }
+.google-button, .primary-button { background: #5865f2; color: white; }
+.google-button:hover:enabled, .primary-button:hover:enabled { background: #4752c4; color: white; }
+.google-button:disabled { background: #d6d9ef; color: #747b9c; }
+.text-button, .install-link, .setup-links button, .setup-link { color: #5865f2; }
+.text-button:hover { color: #4752c4; }
+.welcome-privacy { color: #7a7f89; }
+.secondary-button { background: #edeff5; border-color: #d5d8e1; color: #4b557b; }
+.secondary-button:hover:enabled { background: #e2e6f2; }
+.settings-panel, .action-sheet, .settings-modal { background: white; border-color: #d4d6de; color: #303238; box-shadow: 0 12px 50px #00000025; }
+.dialog-backdrop, .modal-backdrop { background: #00000055; backdrop-filter: none; }
+.settings-description, .modal-description, .settings-hint, .setup-steps p, .settings-permissions, .settings-footer, .settings-footer small, .settings-install strong, .settings-install button { color: #727783; }
+.account-card, .connected-account, .setup-steps { background: #f4f5f9; border-color: #dce0ea; }
+.account-initial, .connected-account .avatar, .settings-symbol, .install-icon { background: #e3e6fe; color: #5865f2; }
+.connected-account span, .account-card span { color: #6d7381; }
+.setup-steps h3, .setup-steps p strong, .config-state strong { color: #454d61; }
+.config-state, .settings-footer { border-color: #dce0ea; }
+.config-state small, .config-state { color: #7b8396; }
+.client-field, .search-row input { background: #f4f5f7; border-color: #d4d7e0; color: #3e465b; }
+.search-row { background: var(--surface); }
+.action-sheet > button, .action-sheet > a { color: #4c5671; }
+.action-sheet > button:hover { background: #edeff6; }
+.action-sheet > p { color: #858995; }
+.context-menu { background: white; border-color: #d5d8e0; box-shadow: 0 5px 20px #00000020; }
+.context-menu button { color: #555d71; }
+.context-menu button:hover { background: #5865f2; color: white; }
+.menu-note { color: #858c9b; border-color: #e2e5ec; }
+.toast { background: white; color: #4e586f; border-color: #d2d8e4; box-shadow: 0 5px 20px #00000020; }
+.toast > svg, .toast > button { color: #747e99; }
+.drop-overlay { background: #e4e7fcf2; color: #5865f2; border-color: #5865f2; }
+@media (min-width: 1000px) {
+  .web-shell { padding-top: 32px; }
+  .app-header { padding: 0 18px; }
+  .web-shell .app-header { padding: 0 18px; }
+  .web-shell .transfer-message { padding-left: 16px; padding-right: 16px; }
+  .web-shell .composer-area { padding: 12px 16px 16px; }
+  .desktop-details-heading { height: 48px; min-height: 48px; }
+}
+@media (max-width: 1199px) { .details-sidebar, .desktop-details { width: 250px; } }
+@media (max-width: 999px) {
+  .web-shell { --header-safe-top: min(62px, var(--phone-safe-top)); width: 100%; max-width: none; left: 0; right: 0; margin: 0; padding-top: var(--header-safe-top); }
+  html[data-standalone=true] .web-shell { --header-safe-top: max(0px, min(62px, var(--phone-safe-top)) - 8px); padding-top: var(--header-safe-top); }
+  .app-header, .web-shell .app-header { height: 56px; min-height: 56px; gap: 8px; padding: 8px 12px; background: #fafafa; }
+  /* WebKit samples viewport-edge fixed/sticky containers. A full opaque header
+     qualifies; the old 1px strip did not. Reserve its existing 56px content row
+     in the chat so controls, storage and composer keep their measured bounds. */
+  .web-shell .app-header { position: fixed; top: var(--app-top, 0px); left: 0; right: 0; z-index: 3; height: calc(56px + var(--header-safe-top)); min-height: calc(56px + var(--header-safe-top)); padding-top: calc(8px + var(--header-safe-top)); background-color: #fafafa; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .web-shell .web-chat { padding-top: 56px; }
+  .brand-mark { height: 36px; width: 36px; background: #5865f2; color: white; border-radius: 50%; }
+  .brand-mark svg { width: 22px; height: 22px; }
+  .brand-copy h1 { color: #303238; font-size: 16px; font-weight: 700; letter-spacing: 0; }
+  .brand-copy p { color: #80838d; font-size: 10px; margin-top: 3px; }
+  .connection-dot { width: 5px; height: 5px; background: #9497a3; }
+  .connection-dot.connected { background: #2e9e6f; }
+  .app-header > .icon-button { width: 29px; height: 36px; }
+  .app-header .refresh-button { position: static; }
+  .storage-usage { padding: 6px 13px; min-height: 28px; font-size: 10px; }
+  .transfer-message, .web-shell .transfer-message { padding: 9px 13px; gap: 12px; }
+  .web-shell .message-avatar { height: 38px; width: 38px; }
+  .web-shell .message-meta strong { font-size: 13px; }
+  .message-meta time { font-size: 10px; }
+  .web-shell .message-text { font-size: 14px; line-height: 1.4; }
+  .message-menu { width: 24px; opacity: 1; }
+  .day-divider { margin: 24px 13px 16px; font-size: 11px; }
+  .attachment-list { max-width: 100%; margin-top: 5px; }
+  .attachment { border-radius: 9px; }
+  .file-row { padding: 10px; gap: 9px; min-height: 66px; }
+  .file-icon { width: 34px; height: 39px; }
+  .file-copy strong { font-size: 12px; }
+  .file-copy small { font-size: 10px; }
+  .photo-attachment .file-row { opacity: 1; }
+  .photo-preview img { max-height: 340px; border-radius: 9px; }
+  .composer-area, .web-shell .composer-area { padding: 6px 12px calc(4px + var(--bottom-inset, var(--phone-safe-bottom))); }
+  .web-shell .composer { border-radius: 24px; background: #eeeff1; }
+  .web-shell .composer-row { min-height: 52px; padding: 7px 11px; gap: 8px; }
+  .composer textarea { font-size: 16px; line-height: 24px; min-height: 24px; padding: 0; }
+  /* Keep editable text at 16px to prevent iPhone focus zoom. */
+  .composer textarea::placeholder { font-size: 14px; }
+  .attach-button { width: 28px; height: 28px; }
+  .attach-button svg { width: 25px; height: 25px; }
+  .send-button { height: 30px; width: 30px; }
+  .composer-area .pending-note { margin-top: 4px; font-size: 10px; }
+  html[data-keyboard=true] .web-shell { padding-top: var(--header-safe-top); }
+  html[data-keyboard=true] .web-shell .app-header { padding-top: calc(8px + var(--header-safe-top)); }
+  .settings-panel { background: white; }
+}
+@media (max-width: 360px) {
+  .app-header, .web-shell .app-header { gap: 5px; }
+  .brand-copy h1 { font-size: 16px; }
+  .brand-copy p { font-size: 9px; }
+  .app-header > .icon-button { width: 26px; }
+}
+
+.jump-to-bottom { color: #5865f2; flex-shrink: 0; }

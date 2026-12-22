@@ -1,0 +1,45 @@
+@import '../web/design.css';
+
+.app-shell{height:100dvh;display:flex;flex-direction:column;position:relative;z-index:1}.titlebar{height:32px;display:flex;align-items:center;flex-shrink:0;position:relative;z-index:2;-webkit-app-region:drag;color:var(--muted);font-size:11px}.title-brand{display:flex;align-items:center;gap:7px;margin-left:14px}.macos .title-brand{margin-left:90px}.title-center{position:absolute;left:50%;transform:translateX(-50%);font-size:10px}.window-controls{margin-left:auto;display:flex;height:100%;-webkit-app-region:no-drag}.window-controls button{width:44px;display:grid;place-items:center}.window-controls button:hover{background:var(--line)}.window-controls .close-window:hover{background:#c3355d;color:#fff}.preview-label{margin-right:15px;font-size:9px}.workspace{position:relative;z-index:1;width:100%;max-width:860px;margin:0 auto;padding:12px 16px 16px;display:flex;flex:1;min-height:0}.connect-card{padding:20px;text-align:center;border-radius:22px;background:var(--glass);border:1px solid var(--edge);margin:0 auto 24px;max-width:580px}.connect-card-symbol{color:var(--accent);margin-bottom:10px}.connect-card h2{font:700 23px Comfortaa,sans-serif}.connect-card p{font-size:13px;color:var(--muted);line-height:1.65;margin:10px 0}.connect-card small{color:var(--muted);font-size:11px}.intro-collapsed{display:none}.intro-pills{display:flex;justify-content:center;gap:15px;font-size:11px;margin-top:18px}.intro-pills span{display:flex;align-items:center;gap:6px}.intro-icon>span{display:none}.start-prompts{display:flex;justify-content:center;gap:16px;margin:20px 0}.start-prompts button{display:flex;align-items:center;gap:12px;background:var(--glass);border:1px solid var(--edge);border-radius:18px;padding:16px;text-align:left}.start-prompts strong{font-size:13px}.start-prompts small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.connect-actions .text-button{display:flex;margin:auto}.message-body .message-meta .device-badge{font-size:9px}.settings-footer small{display:block}.setup-steps h3{font:600 16px Comfortaa,sans-serif}.signin-wait button{color:var(--accent)}.settings-actions{flex-wrap:wrap}
+
+.chat{display:block;isolation:isolate}.chat-header{background:color-mix(in srgb,var(--bg) 34%,transparent);backdrop-filter:blur(28px) saturate(1.9);-webkit-backdrop-filter:blur(28px) saturate(1.9)}.message-feed{position:absolute;inset:0;z-index:0;padding-top:calc(var(--header-size,90px) + 20px);padding-bottom:calc(var(--composer-size,86px) + 24px);scroll-padding-top:calc(var(--header-size,90px) + 20px);scroll-padding-bottom:calc(var(--composer-size,86px) + 24px)}.message-feed::-webkit-scrollbar-track{margin-top:var(--header-size,90px);margin-bottom:var(--composer-size,86px)}.message-body{position:relative;min-width:260px}.message-body:hover>.card-tools,.message-body:focus-within>.card-tools{opacity:1;transform:none;pointer-events:auto}.search-box{width:180px;flex-shrink:1}.message-meta>.device-badge{font-size:9px}.chat-header .brand-copy{min-width:125px}.chat-header .presence{margin-right:auto}.titlebar{background:var(--glass)}.message-body .image-preview{border-radius:12px;overflow:hidden}.chat-header .header-tools{margin-left:auto}.chat-intro h1{font-size:28px}.composer textarea{font-size:15px}.titlebar .close-window:hover{background:#b43c29}.message-body .delivery-error{color:inherit}.message-body .transfer-progress i{background:currentColor}
+
+/* Windows uses the same navigation and recent-files layout as the web desktop. */
+.workspace.web-shell{position:relative;inset:auto;height:auto;max-width:none;width:100%;margin:0;flex:1;padding:16px;display:grid}
+.workspace.web-shell .chat{min-width:0;display:block}
+.workspace.web-shell .message-feed{top:calc(var(--header-size,0px) + 10px);bottom:calc(var(--composer-size,64px) + 12px);padding:8px 10px 16px;scroll-padding:16px;scrollbar-gutter:stable}
+.workspace.web-shell .message-feed::-webkit-scrollbar-track{margin:0}
+.workspace.web-shell .message-body{min-width:min(260px,100%);max-width:min(560px,100%)}
+.workspace.web-shell .workspace-nav{display:flex}
+.workspace.web-shell .message-attachments{display:flex;flex-direction:column;gap:20px}
+@media(min-width:1280px){.workspace.web-shell{grid-template-columns:var(--sidebar-width) minmax(0,1fr) var(--sidebar-width)}}
+@media(min-width:900px) and (max-width:1279px){.workspace.web-shell{--sidebar-width:240px;grid-template-columns:var(--sidebar-width) minmax(0,1fr)}}
+
+.appearance-settings{border:0;padding:0;margin:20px 0 24px;min-width:0}
+.appearance-settings legend{font-size:13px;margin-bottom:10px}
+.appearance-settings [role=radiogroup]{display:flex;gap:6px;padding:5px;background:var(--line);border-radius:16px}
+.appearance-settings [role=radio]{flex:1;padding:10px 8px;border-radius:12px;font-size:12px}
+.appearance-settings [aria-checked=true]{background:var(--glass-strong);box-shadow:0 2px 8px #0000000d;color:var(--accent)}
+@media(max-width:899px){
+ .workspace.web-shell{grid-template-columns:minmax(0,1fr);padding:10px;gap:10px}
+ .workspace.web-shell .recent-files{display:none}
+ .workspace.web-shell .compact-header .header-controls{width:120px}
+ .workspace.web-shell .compact-header .workspace-actions .icon-button{width:36px;height:36px}
+ .workspace.web-shell .message-body{min-width:min(260px,100%);max-width:100%}
+ .workspace.web-shell .message-feed{padding-left:2px;padding-right:6px}
+ .modal-backdrop{padding:12px}
+ .settings-modal{width:100%;padding:20px;max-height:calc(100dvh - 70px)}
+ .title-center{display:none}
+ .chat-intro h1{font-size:23px}
+ .start-prompts{flex-direction:column;gap:10px}
+ .start-prompts button{width:100%;padding:12px}
+ .connect-card{padding:16px}
+ .connect-card h2{font-size:19px}
+}
+@media(max-width:359px){
+ .workspace.web-shell .compact-header .header-controls{width:108px;padding:8px 3px}
+ .workspace.web-shell .compact-header .workspace-actions .icon-button{width:32px;height:36px}
+ .workspace.web-shell .compact-header .compact-brand{gap:4px}
+ .workspace.web-shell .compact-header .compact-name{padding:9px 8px}
+}
+@media(min-width:900px){.workspace.web-shell{grid-template-columns:var(--sidebar-width) minmax(0,1fr)}}
