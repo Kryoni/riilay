@@ -1,0 +1,2 @@
+example.heic is the public libheif example image, used only for tests.
+Source: https://github.com/strukturag/libheif/blob/v1.23.7/examples/example.heic
