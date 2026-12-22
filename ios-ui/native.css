@@ -1,0 +1,94 @@
+/* The visual rules come from web/design.css. One full-window aurora paints
+   behind the status bar and home indicator; only the controls are inset. */
+html,body,#root{height:100%;overscroll-behavior:none}
+:root{font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+.ios-main{--ios-bar-fill:rgba(255,255,255,.25);--ios-bar-edge:rgba(255,255,255,.42);--ios-item-fill:rgba(255,255,255,.16)}
+:root[data-theme=dark] .ios-main{--ios-bar-fill:rgba(20,20,19,.32);--ios-bar-edge:rgba(255,255,255,.2);--ios-item-fill:rgba(255,255,255,.06)}
+.ios-main.web-shell{height:100%;grid-template-columns:minmax(0,1fr);padding:0;--phone-safe-top:0px;--phone-safe-bottom:0px;--ios-top-inset:calc(var(--native-safe-top,env(safe-area-inset-top,0px)) + 10px);--ios-bottom-inset:calc(var(--native-safe-bottom,env(safe-area-inset-bottom,0px)) + 4px);--ios-left-inset:calc(var(--native-safe-left,env(safe-area-inset-left,0px)) + 10px);--ios-right-inset:calc(var(--native-safe-right,env(safe-area-inset-right,0px)) + 10px)}
+.ios-main .top-stack{top:var(--ios-top-inset);left:var(--ios-left-inset);right:var(--ios-right-inset)}
+.ios-main .composer-area{bottom:var(--ios-bottom-inset);left:var(--ios-left-inset);right:var(--ios-right-inset)}
+.ios-main .toast{top:calc(var(--ios-top-inset) + var(--header-size,54px) + 32px);pointer-events:none}
+.ios-main .composer-area>.jump-to-bottom{bottom:calc(100% + 14px);right:4px}
+.ios-main.uses-native-bars .jump-to-bottom{opacity:0!important;pointer-events:none}
+.ios-main .ios-history-loading{position:absolute;z-index:3;top:calc(var(--ios-top-inset) + var(--header-size,54px) + 6px);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:14px;background:var(--bg);color:var(--muted);font-size:11px;white-space:nowrap;pointer-events:none}
+.ios-main .jump-to-bottom.is-leaving{animation:ios-arrow-out .18s ease-in both;pointer-events:none}
+@keyframes ios-arrow-out{from{opacity:1;transform:scale(1)}to{opacity:0;transform:translateY(4px) scale(.7)}}
+/* The feed has no curved frame or shadow strip beneath the floating header. */
+.ios-main.web-shell .conversation{inset:0;border-radius:0;padding:calc(var(--ios-top-inset) + var(--header-size,54px) + 18px) calc(var(--ios-right-inset) + 10px) calc(var(--ios-bottom-inset) + var(--composer-size,46px) + 28px) calc(var(--ios-left-inset) + 10px);scroll-padding-top:calc(var(--ios-top-inset) + var(--header-size,54px) + 18px);scroll-padding-bottom:calc(var(--ios-bottom-inset) + var(--composer-size,46px) + 28px);-webkit-overflow-scrolling:touch}
+.ios-main::after{content:'';position:fixed;inset:0 0 auto;height:calc(var(--ios-top-inset) + var(--header-size,54px) + 24px);pointer-events:none;z-index:2;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);mask-image:linear-gradient(#000 0%,#000 22%,#000e 40%,#000a 62%,#0005 82%,transparent 100%);-webkit-mask-image:linear-gradient(#000 0%,#000 22%,#000e 40%,#000a 62%,#0005 82%,transparent 100%)}
+.ios-main.uses-native-bars::after{display:none}
+.ios-main .web-chat::before{content:none;display:none}
+.ios-main.web-shell .app-header.compact-header.unified-header,.ios-main.web-shell .composer{background:var(--ios-bar-fill);border:1px solid var(--ios-bar-edge);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);box-shadow:0 4px 18px rgba(0,0,0,.06)}
+.ios-main .transfer-message .message-content{background:var(--ios-bar-fill);border:1px solid var(--ios-bar-edge);border-radius:24px;color:var(--ink);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);box-shadow:0 4px 18px rgba(0,0,0,.06)}
+.ios-main .transfer-message .message-meta{color:var(--muted)}
+.ios-main .own-message .message-meta{opacity:1}
+.ios-main .own-message .message-meta strong{color:var(--accent)}
+.ios-main .attachment{background:var(--ios-item-fill);border-radius:16px}
+.ios-main .photo-attachment{background:transparent}
+.ios-main .attachment:not(.photo-attachment){background:transparent;border-radius:0}
+.ios-main .attachment:not(.photo-attachment)>.file-row{background:none;border:0;box-shadow:none;border-radius:0;padding:8px 0 0}
+.ios-main .file-icon{background:var(--ios-item-fill);border:1px solid var(--ios-bar-edge);border-radius:12px}
+.ios-main .composer{padding:3px;border-radius:24px;gap:6px}
+.ios-main .composer-row{gap:6px;align-items:center;min-height:38px}
+.ios-main .unified-header .workspace-actions{gap:10px}
+.ios-main .composer textarea{font-size:17px;line-height:22px;padding:7px 2px;min-height:36px}
+.ios-main .attach-button,.ios-main .send-button{width:38px;height:38px}
+.ios-main .send-button{transition:none}
+.ios-main.uses-native-inputs .send-button{pointer-events:none}
+@media(prefers-reduced-transparency:reduce){.ios-main.web-shell .app-header.compact-header.unified-header,.ios-main.web-shell .composer,.ios-main .transfer-message .message-content{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}}
+.ios-main .conversation::-webkit-scrollbar-track{margin-top:calc(var(--ios-top-inset) + var(--header-size,54px) + 10px);margin-bottom:calc(var(--ios-bottom-inset) + var(--composer-size,46px) + 12px)}
+.ios-main .file-row{width:100%;text-align:left}
+.ios-main .ios-message-header{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:32px;margin-bottom:4px}
+.ios-main .ios-message-header .message-meta{padding:0;min-height:0;margin:0;flex:1;min-width:0;flex-wrap:nowrap}
+.ios-main .ios-message-header .card-tools,.ios-main .ios-attachment-header .card-tools{position:relative;inset:auto;display:flex;opacity:1;transform:none;pointer-events:auto;padding:0;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;flex:none;gap:0}
+.ios-main .ios-attachment-header{display:flex;justify-content:flex-end;min-height:36px;padding:0 4px}
+.ios-main .message-content:has(.attachment-list){width:260px}
+.ios-main .attachment>.file-row{padding-top:10px}
+.ios-main .photo-attachment>.photo-preview{padding-top:0}
+.ios-main .photo-preview{width:100%;max-width:100%;margin:0;border-radius:18px}
+.ios-main .photo-preview img{display:block;width:100%;height:auto;max-width:100%;max-height:none;object-fit:contain}
+.ios-main .video-preview{position:relative}
+.ios-main .video-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;color:white;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.5);pointer-events:none}
+.ios-main .video-placeholder{display:flex;min-height:150px;align-items:center;justify-content:center;gap:8px;background:var(--ios-item-fill);line-height:1.4}
+.ios-main .video-preview{position:relative;display:grid;place-items:center;min-height:146px;background:var(--ios-item-fill)}
+.ios-main .video-placeholder{width:100%;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding-bottom:60px;color:var(--muted)}
+.ios-main .video-placeholder span{font-size:12px;line-height:1.3}
+.ios-main .video-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;display:grid;place-items:center;border-radius:50%;color:white;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.65);pointer-events:none}
+.ios-main .video-play svg{margin-left:3px}
+.ios-main .video-spinner{animation:video-loading 1s linear infinite}
+@keyframes video-loading{to{transform:rotate(360deg)}}
+.ios-main .message-content.ios-single-photo{padding:6px}
+.ios-main .ios-single-photo>.ios-message-header{padding:0 6px;margin-bottom:4px}
+.ios-main .ios-single-photo>.attachment-list,.ios-main .ios-single-file>.attachment-list{margin-top:0}
+.ios-main .message-content.ios-single-file{padding:8px 12px 12px}
+.ios-main .ios-single-file>.ios-message-header{margin-bottom:0}
+.ios-main .transfer-message,.ios-main .transfer-message .message-text{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.ios-main .ios-more{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ios-main .ios-more:focus-visible{position:relative!important;clip-path:none;width:36px;height:36px}
+.ios-attach-wrap{position:relative;flex:none}
+.ios-menu-dismiss{position:fixed;inset:0;z-index:60;background:transparent}
+.ios-attachment-menu.pointer-menu{position:absolute;bottom:calc(100% + 12px);left:0;top:auto;width:210px;z-index:61}
+.ios-main .photo-preview{min-height:48px}
+.ios-main .message-content,.ios-main .attachment{touch-action:pan-y}
+.ios-context-dismiss{position:fixed;inset:0;z-index:80;width:100%;height:100%;background:#0002;border:0;touch-action:none}
+.ios-item-menu.pointer-menu{position:fixed;z-index:90;width:min(260px,calc(100vw - 16px));max-height:calc(100% - var(--native-safe-top,0px) - var(--native-safe-bottom,0px) - 16px);background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;touch-action:pan-y}
+.ios-item-menu .panel-header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ios-item-menu .panel-header h2{flex:1;min-width:0}
+.ios-item-menu .panel-header button{flex:none;width:30px;height:30px;display:grid;place-items:center}
+.ios-item-menu .ios-image-details{display:block;font-size:12px;font-weight:400;opacity:.7;margin-top:4px}
+.ios-item-menu .ios-delete-action{color:var(--accent);border-top:1px solid var(--line);border-radius:0;margin-top:4px}
+.uses-native-inputs:not(.native-inputs-suspended) textarea,.uses-native-inputs:not(.native-inputs-suspended) .workspace-search input{color:transparent!important;caret-color:transparent!important;pointer-events:none}
+.uses-native-inputs textarea,.uses-native-inputs .workspace-search input{-webkit-user-select:none;user-select:none}
+.uses-native-menus .attach-button{pointer-events:none}
+/* UIKit paints these controls inside UIGlassEffect content views. HTML keeps
+   only their layout measurements; there is no second blur/label underneath. */
+.ios-main.uses-native-bars .app-header.compact-header.unified-header{opacity:0;pointer-events:none;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.ios-main.uses-native-bars .composer{background:none;border-color:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;transition:none}
+.ios-main.uses-native-bars .composer-row{opacity:0;pointer-events:none}
+/* UIKit publishes the actual device preference because WebKit media-query
+   support varies. The website stylesheet is never modified by this bridge. */
+:root[data-reduce-transparency=true] .ios-main{--glass:var(--bg);--glass-strong:var(--bg);--frost:var(--bg);--ios-bar-fill:var(--bg)}
+:root[data-reduce-transparency=true] .ios-main .transfer-message .message-content{backdrop-filter:none;-webkit-backdrop-filter:none}
+:root[data-reduce-transparency=true] .ios-main.web-shell:not(.uses-native-bars) .app-header.compact-header.unified-header,:root[data-reduce-transparency=true] .ios-main.web-shell:not(.uses-native-bars) .composer{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
+:root[data-reduce-transparency=true] .ios-main::after{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;mask-image:none;-webkit-mask-image:none}
+@media(prefers-reduced-motion:reduce){.ios-main *{animation:none!important;transition:none!important}}
