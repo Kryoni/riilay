@@ -1,0 +1,17 @@
+{
+  "version": "1.1.25",
+  "webDeployment": "981c7876-66b9-473d-aa03-d3704d159d97",
+  "inputs": {
+    "web/design.css": "c8f99c9859ca4de9d194badbe18c4c73cf05da5a2c322111a2e1c17a39830f15",
+    "src/Brand.tsx": "d1eb994190ccaeac1cbbe4e6a8f7d58e9fe6ee082fc2d421565567f2218db91f",
+    "src/Design.tsx": "a4f7e1f01506bb38a61e5c58b70729778305f94c4e3d263de4a14430b5f32f7d",
+    "src/LinkPreview.tsx": "edd931347735cd9f59ec02692486cc7e24fa2be6300f9f6ebcedbdb07600fb0b",
+    "desktop/preview-url.mjs": "a2662d7bb8b814a376122dbcb3d8afdd0ba4e3f1d0c126296942f349b3f1da08",
+    "ios-ui/main.tsx": "8b0b6009069387ff02baf1253426b668cbd13f81e6f4e84471fee1c0c9be8315",
+    "ios-ui/scroll.ts": "5b90b156381e288387c33142d85730e2bafc94ec52249240fbfcbabd1ff56c1b",
+    "ios-ui/ItemMenu.tsx": "306a4730803d06247e66e79577997c8022dcb8646b3023a76c443622e8a8ef78",
+    "ios-ui/native.css": "ac7d0eb81633ad77bc6c1241706cd875ee37f7b3ad15527ae3c07ee13bd649fb",
+    "ios-ui/index.html": "4a804119f290ae0a8bc1651e804c1a72f932a3fd99507c20cbc5441351a84b25",
+    "vite.ios.config.ts": "f49a9bac90bf8bb5daa3e647c2443c8aed5695dd81db578b8ece5e991d19a963"
+  }
+}
