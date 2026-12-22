@@ -1,0 +1,8 @@
+HEIC/HEIF previews use heic-to 1.6.7 (LGPL-3.0), loaded locally on demand.
+Package/source: https://github.com/hoppergee/heic-to/tree/v1.6.7
+Package source archive: https://registry.npmjs.org/heic-to/-/heic-to-1.6.7.tgz
+License: /licenses/heic-to-LICENSE.txt
+The unmodified CSP-compatible decoder is distributed separately from the app.
+Upstream build instructions: https://github.com/hoppergee/heic-to#how-to-build-libheifjs-from-libheif-on-mac
+Decoder components: libheif 1.23.7 (https://github.com/strukturag/libheif/tree/v1.23.7)
+and libde265 1.0.16 (https://github.com/strukturag/libde265/tree/v1.0.16).
