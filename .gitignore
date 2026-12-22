@@ -20,3 +20,4 @@ relay-worker-secrets.json
 vm-setup/
 __pycache__/
 *.pyc
+mobile/config/GoogleOAuthClient.plist

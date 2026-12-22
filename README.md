@@ -75,7 +75,7 @@ The browser edition is a responsive installable web app. Build the current sourc
 1. Create a project in [Google Cloud Console](https://console.cloud.google.com/) and enable the Drive API.
 2. Configure OAuth consent, test users if needed, and the identity and `drive.file` scopes.
 3. Create a **Desktop app** OAuth client for Windows/Mac, download the JSON, and import it under Settings.
-4. Configure the Web and iOS OAuth clients for their respective origins/redirects when building those platforms.
+4. Configure the Web and iOS OAuth clients for their respective origins/redirects when building those platforms. For the native source packager, copy `mobile/config/GoogleOAuthClient.example.plist` to `mobile/config/GoogleOAuthClient.plist` and enter your own public client and reversed client identifiers.
 5. Sign in on the devices that should share one transfer history.
 
 The desktop token store uses platform secure storage. Native iOS uses Keychain. The Worker uses encrypted session cookies and server-side configuration. Your own Drive's storage allowance, account permissions and provider limits apply.
