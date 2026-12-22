@@ -1,0 +1,11 @@
+import type { Message, Target } from '../src/types';
+export const PROTOCOL: 1;
+export const ROOT_NAME: string;
+export const MAX_TEXT: number;
+export const MAX_FILES: number;
+export const MAX_FILE_BYTES: number;
+export function isDriveId(value: unknown): value is string;
+export function safeName(name: unknown): string;
+export function validateDraft(draft: unknown): { text: string; target: Target; stagedIds: string[] };
+export function validateMessage(value: unknown): Omit<Message, 'status'|'error'|'progress'>;
+export function mergeMessages(remote: unknown[], pending: unknown[]): Message[];
