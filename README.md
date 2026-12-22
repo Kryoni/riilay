@@ -40,7 +40,7 @@ riilay keeps your personal transfers in one continuous conversation. Open the ap
 
 > **Historical downloads** — These builds retain their original dependencies. Use the updated source for development. See the [archive audit](ARCHIVE-AUDIT.md) before running or redistributing any build.
 
-The desktop downloads are personal test builds. The iPhone IPA needs signing for a compatible device. The 1.1.25 release supplies Xcode source only. Two historical crashing iOS builds are marked as pre-releases and should be used only for investigation.
+The desktop downloads are personal test builds. The iPhone archives have anonymized build paths and require local signing. Launch after cleanup has not been tested on an iPhone. The 1.1.25 release supplies Xcode source only. Two historical crashing iOS builds are marked as pre-releases and should be used only for investigation.
 
 ## Installation
 
@@ -174,4 +174,4 @@ Development records mention desktop 0.1.2–0.1.4 and 0.1.10–0.1.16, plus iOS 
 
 ## License and distribution
 
-This is a private project archive. The repository does not grant an open-source license for riilay itself. Third-party components remain governed by their respective licenses.
+This is a historical project archive. The repository does not grant an open-source license for riilay itself. Third-party components remain governed by their respective licenses.
