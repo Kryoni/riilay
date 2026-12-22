@@ -1,0 +1,62 @@
+import { chromium } from 'playwright';
+import assert from 'node:assert/strict';
+import { mkdir,readFile,writeFile,readdir } from 'node:fs/promises';
+import path from 'node:path';
+const origin='https://dawn-feather-b084.ethan-831.workers.dev';
+const artifacts=path.resolve('qa-artifacts/live-gate');
+await mkdir(artifacts,{recursive:true});
+const browser=await chromium.launch({channel:'chrome',headless:true});
+try {
+  const publicContext=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844},serviceWorkers:'block'});
+  const publicPage=await publicContext.newPage();await publicPage.goto(origin);
+  assert.equal(await publicPage.getByRole('heading',{name:'riilay',exact:true}).count(),1);
+  assert.ok((await publicPage.locator('main').innerText()).includes('Google sign-in identifies your account'));
+  for(const [label,endpoint] of [['Privacy Policy','/privacy'],['Terms','/terms']]){
+    assert.equal(await publicPage.getByRole('link',{name:label,exact:true}).getAttribute('href'),endpoint);
+    const response=await publicContext.request.get(origin+endpoint,{maxRedirects:0});assert.equal(response.status(),200);
+    const body=await response.text();assert.ok(body.includes('riilayteam@gmail.com'));
+    if(endpoint==='/privacy')assert.ok(body.includes('https://www.googleapis.com/auth/drive.file'));
+    else for(const heading of ['Warranty disclaimer','Limitation of liability','Suspension and discontinuation'])assert.ok(body.includes(heading));
+  }
+  await publicPage.screenshot({path:path.join(artifacts,'relay-home-no-javascript.png')});await publicContext.close();
+  const context=await browser.newContext({viewport:{width:1440,height:900},serviceWorkers:'block'});
+  const page=await context.newPage();
+  const errors=[];let driveRequests=0;
+  page.on('pageerror',error=>errors.push(error.message));
+  page.on('request',request=>{if(new URL(request.url()).hostname==='www.googleapis.com')driveRequests++;});
+  await page.goto(origin);
+  await page.getByRole('button',{name:'Sign in with Google',exact:true}).waitFor();
+  assert.ok(await page.evaluate(()=>{const icon=document.querySelector('.gate-logo img').getBoundingClientRect(),name=document.querySelector('.gate-card h1 .riilay-wordmark').getBoundingClientRect();return Math.abs((icon.left+icon.right-name.left-name.right)/2)<.5;}));
+  assert.equal(await page.locator('.gate-placeholder').evaluate(element=>element.inert),true);
+  assert.equal(await page.locator('.gate-placeholder').getAttribute('aria-hidden'),'true');
+  assert.equal(await page.locator('.transfer-message').count(),0);
+  assert.equal(await page.locator('input,textarea').count(),0);
+  assert.equal(await page.locator('body').innerText().then(text=>text.includes('Google Web Client ID')),false);
+  assert.equal(driveRequests,0);
+  const localHtml=await readFile('web-dist/index.html','utf8');
+  const localAssets=[...localHtml.matchAll(/\/assets\/[^"<>]+/g)].map(match=>match[0]);
+  const liveAssets=await page.evaluate(()=>Array.from(document.querySelectorAll('script[src],link[rel=stylesheet]')).map(element=>new URL(element.src||element.href).pathname).filter(name=>name.startsWith('/assets/')));
+  assert.deepEqual(liveAssets.sort(),localAssets.sort());
+  const heicAssets=(await readdir('web-dist/assets')).filter(name=>name.startsWith('heic-')&&name.endsWith('.js'));
+  assert.equal(heicAssets.length,2);
+  for(const name of heicAssets){const response=await context.request.get(origin+'/assets/'+name);assert.equal(response.status(),200);assert.deepEqual(await response.body(),await readFile('web-dist/assets/'+name));}
+  assert.equal((await context.request.get(origin+'/licenses/heic-to-LICENSE.txt')).status(),200);
+  assert.match((await context.request.get(origin+'/')).headers()['content-security-policy']||'',/worker-src 'self' blob:/);
+  for(const endpoint of ['/privacy','/terms','/branding/google-signin-light.svg'])assert.equal((await context.request.get(origin+endpoint)).status(),200);
+  await page.screenshot({path:path.join(artifacts,'relay-signin-live-desktop.png')});
+  await page.setViewportSize({width:390,height:844});
+  await page.screenshot({path:path.join(artifacts,'relay-signin-live-phone.png')});
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  const redirect=await context.request.get(origin+'/api/auth/start',{maxRedirects:0});
+  assert.equal(redirect.status(),302);
+  const googleUrl=new URL(redirect.headers().location);
+  assert.equal(googleUrl.hostname,'accounts.google.com');
+  assert.equal(googleUrl.searchParams.get('code_challenge_method'),'S256');
+  assert.ok(googleUrl.searchParams.get('scope').includes('drive.file'));
+  const config=await (await context.request.get(origin+'/api/auth/config')).json();
+  assert.equal(config.persistent,true);assert.equal(config.signInFlow,'redirect');
+  assert.deepEqual(errors,[]);
+  const result={liveAssets,staticHomepageWithoutJavaScript:true,cleanPolicyUrlsWithoutRedirects:true,gateVisible:true,placeholderInert:true,privateMessagesRendered:0,driveRequestsWhileSignedOut:driveRequests,clientIdFieldVisible:false,legalPagesAvailable:true,iphoneRedirectReady:true,rendererErrors:errors};
+  await writeFile(path.join(artifacts,'verification.json'),JSON.stringify(result,null,2));
+  console.log(JSON.stringify(result,null,2));
+} finally {await browser.close();}

@@ -1,0 +1,16 @@
+import { webkit } from 'playwright';
+import { createServer } from 'node:http';
+import { readFile, mkdir } from 'node:fs/promises';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+const root=path.resolve('web-dist');
+const server=createServer(async(req,res)=>{try{const p=new URL(req.url,'http://localhost').pathname;const file=path.resolve(root,'.'+(p==='/'?'/index.html':p));if(!file.startsWith(root+path.sep))throw Error();const body=await readFile(file);const type={'.html':'text/html','.js':'text/javascript','.css':'text/css','.ttf':'font/ttf','.json':'application/json'}[path.extname(file)]||'application/octet-stream';res.writeHead(200,{'Content-Type':type});res.end(body);}catch{res.writeHead(404);res.end();}});
+await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+let browser;
+try{
+  browser=await webkit.launch();const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});await context.route('https://accounts.google.com/**',r=>r.abort());const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(`http://127.0.0.1:${server.address().port}`);await page.getByRole('button',{name:'Try it on this device'}).click();
+  await page.getByRole('textbox',{name:'Message',exact:true}).fill('Safari rendering check');await page.getByRole('textbox',{name:'Message',exact:true}).press('Enter');await page.locator('article').getByText('Safari rendering check',{exact:true}).waitFor();
+  for(const width of [320,390,768,1440,1920,2560]){await page.setViewportSize({width,height:844});await page.waitForTimeout(100);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));const shell=await page.locator('.web-shell').boundingBox();assert.equal(shell.x,0);assert.equal(shell.width,width);assert.equal(await page.locator('.workspace-nav').isVisible(),width>=900);assert.equal(await page.locator('.recent-files').isVisible(),width>=1280);await page.getByRole('button',{name:'Search transfers',exact:true}).click();const header=await page.getByRole('textbox',{name:'Search text or filenames'}).boundingBox();assert.ok(header.x>=0&&header.x+header.width<=width);await page.getByRole('textbox',{name:'Search text or filenames'}).press('Escape');assert.ok(await page.evaluate(()=>{const f=document.querySelector('.conversation').getBoundingClientRect(),t=document.querySelector('.top-stack').getBoundingClientRect(),c=document.querySelector('.composer').getBoundingClientRect();return f.top>=t.bottom&&f.bottom<c.top;}));const box=await page.locator('.composer').boundingBox();assert.ok(box.y>=0&&box.y+box.height<=844);}
+  await page.getByRole('button',{name:'Change theme'}).click();assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');await page.setViewportSize({width:390,height:844});await mkdir('qa-artifacts/webkit-design',{recursive:true});await page.waitForTimeout(400);await page.screenshot({path:'qa-artifacts/webkit-design/phone-dark.png'});assert.deepEqual(errors,[]);console.log('WebKit: message send, light/dark appearance, 320–2560px full-width layout and composer bounds and no renderer errors pass. Google/network mock integration is tested separately in Chromium.');
+}finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
