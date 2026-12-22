@@ -17,3 +17,10 @@ Upstream projects: [Electron](https://github.com/electron/electron), [React](htt
 The [Google Sans font notice](https://github.com/google/fonts/blob/main/ofl/googlesans/OFL.txt) is copied into the license directory and web public licenses. The package lock identifies exact dependencies used by the source. Original OS SDK APIs are supplied by the relevant platform. Google sign-in artwork is retained as provided for its authentication UI. The riilay brand art belongs to the project.
 
 The historical browser and iOS bundles are accompanied by these notice texts for the compiled UI. Before publishing a new HEIC-enabled binary, preserve the applicable LGPL/GPL terms and corresponding-source/relinking requirements for that build.
+
+## Current source dependencies
+
+The [dependency inventory](DEPENDENCIES.md) lists exact versions and license identifiers from both lockfiles, including optional platform packages and development tools. It does not describe the exact contents of older binary builds.
+
+- The heic-to 1.6.7 package includes HEIF decoding code. See its [package source](https://registry.npmjs.org/heic-to/-/heic-to-1.6.7.tgz), [upstream project](https://github.com/hoppergee/heic-to), [LGPL text](licensing/HEIC-to-LGPL-3.0.txt) and [GPL text](licensing/GPL-3.0.txt). Before shipping a new bundle, verify corresponding decoder source, build instructions and the ability to replace or relink the library.
+- Sharp platform packages include libvips under LGPL terms. The Expo preview uses Lightning CSS under MPL 2.0. Preserve upstream notices when distributing those components.
