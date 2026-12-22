@@ -1,0 +1,71 @@
+{
+  "name": "relay-desktop",
+  "version": "0.1.22",
+  "private": true,
+  "description": "A personal transfer chat for Windows and macOS, backed by your Google Drive",
+  "author": "riilay",
+  "type": "module",
+  "main": "desktop/main.mjs",
+  "scripts": {
+    "dev": "node tools/dev.mjs",
+    "build": "tsc --noEmit && vite build",
+    "dev:web": "vite --config vite.web.config.ts",
+    "build:web": "tsc --noEmit && vite build --config vite.web.config.ts",
+    "preview:web": "vite preview --config vite.web.config.ts --host localhost --port 5174",
+    "test:web": "node tools/smoke-gate.mjs",
+    "start": "electron .",
+    "test": "node --test tests/*.test.mjs",
+    "test:desktop": "node tools/smoke-desktop.mjs",
+    "test:startup": "node tools/smoke-startup.mjs",
+    "test:responsive": "node tools/smoke-responsive-history.mjs",
+    "build:windows-share": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/build-windows-share.ps1",
+    "package": "npm run build:windows-share && npm run build && electron-builder --win portable --x64",
+    "package:dir": "npm run build:windows-share && npm run build && electron-builder --win --dir --x64",
+    "install:windows": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/install-windows.ps1",
+    "package:mac": "npm run build && node tools/package-macos.mjs"
+  },
+  "dependencies": {
+    "heic-to": "1.6.7",
+    "lucide-react": "^0.577.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "electron": "^41.0.0",
+    "electron-builder": "^26.8.0",
+    "playwright": "^1.64.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.3.0",
+    "wrangler": "^4.149.0"
+  },
+  "build": {
+    "appId": "dev.relay.transfer",
+    "productName": "riilay",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "desktop/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "assets/relay.ico",
+      "signExecutable": false
+    },
+    "portable": {
+      "artifactName": "riilay-${version}-Windows.exe"
+    },
+    "asarUnpack": [
+      "assets/RelayShare.exe"
+    ]
+  }
+}

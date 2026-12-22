@@ -1,0 +1,22 @@
+{
+  "name": "dawn-feather-b084",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2026-10-11",
+  "workers_dev": true,
+  "keep_vars": true,
+  "assets": {
+    "directory": "./web-dist",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*",
+      "/",
+      "/index.html",
+      "/sw.js"
+    ],
+    "not_found_handling": "single-page-application"
+  },
+  "vars": {
+    "APP_ORIGIN": "https://dawn-feather-b084.ethan-831.workers.dev",
+    "GOOGLE_CLIENT_ID": "631761294673-ipqc43ac39fvuim0ejugc7k5ei7ts9cp.apps.googleusercontent.com"
+  }
+}

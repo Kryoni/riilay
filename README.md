@@ -36,7 +36,7 @@ riilay keeps your personal transfers in one continuous conversation. Open the ap
 | iPhone source | 1.1.25 (build 30) | [Relay-iOS-Xcode.zip](https://github.com/Kryoni/riilay-transfer/releases/download/ios-v1.1.25-source/Relay-iOS-Xcode.zip) | macOS with full Xcode |
 | Web archive | 2026.10.13 | [Relay-Web.zip](https://github.com/Kryoni/riilay-transfer/releases/download/web-2026.10.13/Relay-Web.zip) | HTTPS hosting and a compatible OAuth client |
 
-[View every archived release](https://github.com/Kryoni/riilay-transfer/releases).
+[View every archived release](https://github.com/Kryoni/riilay-transfer/releases) · [Download verification and SHA-256 checksums](RELEASE-VERIFICATION.md).
 
 The desktop downloads are personal test builds. The iPhone IPA needs signing for a compatible device. The 1.1.25 release supplies Xcode source only. Two historical crashing iOS builds are marked as pre-releases and should be used only for investigation.
 
@@ -91,6 +91,8 @@ See the included browser [Privacy notice](web/public/privacy.html) and [Terms](w
 
 ## Project layout
 
+[Download the reviewed current source archive](https://github.com/Kryoni/riilay-transfer/blob/main/riilay-source.zip).
+
 | Path | Purpose |
 |---|---|
 | [`src/`](src/) + [`desktop/`](desktop/) | Electron/React desktop interface, native actions and Google Drive integration |
@@ -113,7 +115,7 @@ Build Windows with `npm run package`, Intel Mac with `npm run package:mac`, and 
 
 ## Credits
 
-riilay is developed by the project owner and uses Electron/Chromium, React, Vite, Lucide, SwiftUI/UIKit/AVKit, Google Drive and Cloudflare Workers. The supplied riilay mark and warm orange palette are used in the applications and banner. Comfortaa, Instrument Sans and Bricolage Grotesque are distributed with their existing font licenses.
+riilay is developed by the project owner and uses Electron/Chromium, React, Vite, Lucide, SwiftUI/UIKit/AVKit, Google Drive and Cloudflare Workers. The supplied riilay mark and warm orange palette are used in the applications and banner. Comfortaa, Instrument Sans, Bricolage Grotesque and Google Sans are distributed with their existing font licenses.
 
 See [third-party notices](THIRD-PARTY-NOTICES.md) and individual license texts in [`licensing/`](licensing/).
 
