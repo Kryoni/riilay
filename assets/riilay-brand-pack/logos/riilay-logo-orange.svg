@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3.20 -18.70 55.60 27.70" role="img" aria-label="riilay">
+    <path d="M0 -8.4 L0 0" fill="none" stroke="#c15f3c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M0 -4.6 C0 -7.4 1.9 -8.4 4.2 -8.4" fill="none" stroke="#c15f3c" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M8.8 -8.4 L8.8 0" fill="none" stroke="#c15f3c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="8.8" cy="-13.2" r="1.9" fill="#c15f3c"/>
+    <path d="M19.8 -8.4 L19.8 0" fill="none" stroke="#c15f3c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="19.8" cy="-13.2" r="1.9" fill="#c15f3c"/>
+    <path d="M11.6 -13.2 L12.5 -13.2 L13.5 -16.2 L15.1 -10.2 L16.1 -13.2 L17 -13.2" fill="none" stroke="#c15f3c" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M24.8 -15.5 L24.8 0" fill="none" stroke="#c15f3c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="33.6" cy="-4.2" r="4.2" fill="none" stroke="#c15f3c" stroke-width="2.4"/>
+    <path d="M37.8 -8.4 L37.8 0" fill="none" stroke="#c15f3c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M42 -8.4 L45.9 0" fill="none" stroke="#c15f3c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M49.2 -8.4 L43.6 5.8" fill="none" stroke="#c15f3c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
